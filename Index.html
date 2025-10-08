@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Ads App</title>
+<style>
+body{font-family:Arial,sans-serif;text-align:center;padding:20px;background:#f7f7f7;}
+h1{margin-bottom:20px;}
+button{padding:12px 20px;font-size:18px;border:none;border-radius:6px;background:#0a84ff;color:white;cursor:pointer;}
+button:disabled{background:#9fc9ff;cursor:not-allowed;}
+.small{font-size:12px;color:#555;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<h1 id="info">Ad 1 of 100 | Total watched: 0</h1>
+<button id="nextBtn">Next Ad</button>
+<p class="small">Progress is saved locally. Cooldown enforced after 100 ads.</p>
+
+<script>
+const links = [
+  "https://direct-link.net/1407814/9YLocKvMUpTJ",
+  "https://direct-link.net/1407814/J0u8QWk8NC6A",
+  "https://direct-link.net/1407814/SDDAVoaa5OEm",
+  "https://direct-link.net/1407814/zvnuqNR1ktgP",
+  "https://link-hub.net/1407814/j2oJ6FRiG4hm",
+  "https://direct-link.net/1407814/wkWDRBL3oobK",
+  "https://link-center.net/1407814/f0DJwVZAuwqW",
+  "https://link-center.net/1407814/l2bj0S1083dH",
+  "https://link-hub.net/1407814/TWFxaBfVnRpO",
+  "https://link-center.net/1407814/DHWxWDNai6vc",
+  "https://linkvertise.com/yourid/ad11",
+  "https://linkvertise.com/yourid/ad12",
+  "https://linkvertise.com/yourid/ad13",
+  "https://linkvertise.com/yourid/ad14",
+  "https://linkvertise.com/yourid/ad15",
+  "https://linkvertise.com/yourid/ad16",
+  "https://linkvertise.com/yourid/ad17",
+  "https://linkvertise.com/yourid/ad18",
+  "https://linkvertise.com/yourid/ad19",
+  "https://linkvertise.com/yourid/ad20",
+  "https://linkvertise.com/yourid/ad21",
+  "https://linkvertise.com/yourid/ad22",
+  "https://linkvertise.com/yourid/ad23",
+  "https://linkvertise.com/yourid/ad24",
+  "https://linkvertise.com/yourid/ad25",
+  "https://linkvertise.com/yourid/ad26",
+  "https://linkvertise.com/yourid/ad27",
+  "https://linkvertise.com/yourid/ad28",
+  "https://linkvertise.com/yourid/ad29",
+  "https://linkvertise.com/yourid/ad30",
+  "https://linkvertise.com/yourid/ad31",
+  "https://linkvertise.com/yourid/ad32",
+  "https://linkvertise.com/yourid/ad33",
+  "https://linkvertise.com/yourid/ad34",
+  "https://linkvertise.com/yourid/ad35",
+  "https://linkvertise.com/yourid/ad36",
+  "https://linkvertise.com/yourid/ad37",
+  "https://linkvertise.com/yourid/ad38",
+  "https://linkvertise.com/yourid/ad39",
+  "https://linkvertise.com/yourid/ad40",
+  "https://linkvertise.com/yourid/ad41",
+  "https://linkvertise.com/yourid/ad42",
+  "https://linkvertise.com/yourid/ad43",
+  "https://linkvertise.com/yourid/ad44",
+  "https://linkvertise.com/yourid/ad45",
+  "https://linkvertise.com/yourid/ad46",
+  "https://linkvertise.com/yourid/ad47",
+  "https://linkvertise.com/yourid/ad48",
+  "https://linkvertise.com/yourid/ad49",
+  "https://linkvertise.com/yourid/ad50",
+  "https://linkvertise.com/yourid/ad51",
+  "https://linkvertise.com/yourid/ad52",
+  "https://linkvertise.com/yourid/ad53",
+  "https://linkvertise.com/yourid/ad54",
+  "https://linkvertise.com/yourid/ad55",
+  "https://linkvertise.com/yourid/ad56",
+  "https://linkvertise.com/yourid/ad57",
+  "https://linkvertise.com/yourid/ad58",
+  "https://linkvertise.com/yourid/ad59",
+  "https://linkvertise.com/yourid/ad60",
+  "https://linkvertise.com/yourid/ad61",
+  "https://linkvertise.com/yourid/ad62",
+  "https://linkvertise.com/yourid/ad63",
+  "https://linkvertise.com/yourid/ad64",
+  "https://linkvertise.com/yourid/ad65",
+  "https://linkvertise.com/yourid/ad66",
+  "https://linkvertise.com/yourid/ad67",
+  "https://linkvertise.com/yourid/ad68",
+  "https://linkvertise.com/yourid/ad69",
+  "https://linkvertise.com/yourid/ad70",
+  "https://linkvertise.com/yourid/ad71",
+  "https://linkvertise.com/yourid/ad72",
+  "https://linkvertise.com/yourid/ad73",
+  "https://linkvertise.com/yourid/ad74",
+  "https://linkvertise.com/yourid/ad75",
+  "https://linkvertise.com/yourid/ad76",
+  "https://linkvertise.com/yourid/ad77",
+  "https://linkvertise.com/yourid/ad78",
+  "https://linkvertise.com/yourid/ad79",
+  "https://linkvertise.com/yourid/ad80",
+  "https://linkvertise.com/yourid/ad81",
+  "https://linkvertise.com/yourid/ad82",
+  "https://linkvertise.com/yourid/ad83",
+  "https://linkvertise.com/yourid/ad84",
+  "https://linkvertise.com/yourid/ad85",
+  "https://linkvertise.com/yourid/ad86",
+  "https://linkvertise.com/yourid/ad87",
+  "https://linkvertise.com/yourid/ad88",
+  "https://linkvertise.com/yourid/ad89",
+  "https://linkvertise.com/yourid/ad90",
+  "https://linkvertise.com/yourid/ad91",
+  "https://linkvertise.com/yourid/ad92",
+  "https://linkvertise.com/yourid/ad93",
+  "https://linkvertise.com/yourid/ad94",
+  "https://linkvertise.com/yourid/ad95",
+  "https://linkvertise.com/yourid/ad96",
+  "https://linkvertise.com/yourid/ad97",
+  "https://linkvertise.com/yourid/ad98",
+  "https://linkvertise.com/yourid/ad99",
+  "https://linkvertise.com/yourid/ad100"
+];
+
+let currentIndex = parseInt(localStorage.getItem('current_index')) || 0;
+let totalWatched = parseInt(localStorage.getItem('total_watched')) || 0;
+let cooldownStart = parseInt(localStorage.getItem('cooldown_start')) || 0;
+
+const infoEl = document.getElementById('info');
+const nextBtn = document.getElementById('nextBtn');
+
+function updateUI() {
+    infoEl.textContent = `Ad ${currentIndex+1} of ${links.length} | Total watched: ${totalWatched}`;
+}
+
+let now = Date.now();
+let onCooldown = (now - cooldownStart < 86400000);
+if (onCooldown) {
+    nextBtn.disabled = true;
+    const remain = (cooldownStart + 86400000) - now;
+    const hrs = Math.floor(remain/3600000);
+    const mins = Math.floor((remain%3600000)/60000);
+    alert("Cooldown active. Time left: " + hrs + "h " + mins + "m");
+}
+
+updateUI();
+
+nextBtn.onclick = function() {
+    if(onCooldown) {
+        alert("Cooldown active. Wait 24 hours.");
+        return;
+    }
+
+    window.open(links[currentIndex], '_blank'); // open ad in new tab
+    currentIndex++;
+    totalWatched++;
+
+    if(currentIndex >= links.length) {
+        currentIndex = 0;
+        cooldownStart = Date.now();
+        onCooldown = true;
+        nextBtn.disabled = true;
+        alert("100 ads watched! Cooldown started for 24 hours.");
+    }
+
+    localStorage.setItem('current_index', currentIndex);
+    localStorage.setItem('total_watched', totalWatched);
+    localStorage.setItem('cooldown_start', cooldownStart);
+
+    updateUI();
+};
+</script>
+
+</body>
+</html>
